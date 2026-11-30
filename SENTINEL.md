@@ -6,8 +6,9 @@ Sentinel Support is a rebranded build of [RustDesk](https://github.com/rustdesk/
 ## Branches
 - `sentinel-main`: our code (default branch).
 - `master`: untouched mirror of upstream RustDesk, used for security merges (`git fetch upstream`).
-- The `libs/hbb_common` submodule points to the private `sentinelarmory/sentinel-support-hbb-common`
-  (branch `sentinel-main`), which holds the app name, the server address and key, and the locked settings.
+- `libs/hbb_common` is a git **subtree** (not a submodule). It holds the app name, the server address
+  and key, and the locked settings. Pull upstream fixes with
+  `git subtree pull --prefix=libs/hbb_common https://github.com/rustdesk/hbb_common main --squash`.
 
 ## What differs from RustDesk
 - App name "Sentinel Support", own logo (`res/sentinel/logo.svg`, regenerate with
@@ -24,7 +25,7 @@ Sentinel Support is a rebranded build of [RustDesk](https://github.com/rustdesk/
 ## Build
 GitHub Actions, workflow **Sentinel Support Windows build** (`.github/workflows/sentinel-windows.yml`),
 run it manually. Output: the `SentinelSupport-windows-x64-unsigned` artifact. The upstream workflows are disabled.
-The private submodule is fetched with a read-only deploy key (secret `HBB_COMMON_DEPLOY_KEY`).
+No secrets are needed.
 
 ## Before giving it to customers
 1. A real server (hbbs/hbbr) and its public key in `config.rs`.

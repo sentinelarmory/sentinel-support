@@ -1,7 +1,6 @@
 # Sentinel Support: Windows x64 build only (manual trigger).
 # Based on the Windows job in flutter-build.yml and bridge.yml. Differences:
-# - the private hbb_common submodule is fetched with a read-only deploy key
-#   (secret HBB_COMMON_DEPLOY_KEY), not with GITHUB_TOKEN;
+# - hbb_common is a subtree in libs/hbb_common (no submodule, no secrets needed);
 # - x64 only, no signing, no MSI; output is a portable SentinelSupport.exe artifact.
 name: Sentinel Support Windows build
 
@@ -21,8 +20,6 @@ env:
   FLUTTER_VERSION: "3.24.5"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
-  HBB_COMMON_SSH: "git@github.com:sentinelarmory/sentinel-support-hbb-common.git"
-  HBB_COMMON_HTTPS: "https://github.com/sentinelarmory/sentinel-support-hbb-common.git"
 
 jobs:
   generate-bridge:
@@ -34,18 +31,6 @@ jobs:
           submodules: false
           persist-credentials: false
 
-      - name: Fetch private hbb_common
-        shell: bash
-        env:
-          DEPLOY_KEY: ${{ secrets.HBB_COMMON_DEPLOY_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/hbb_common_key
-          chmod 600 ~/.ssh/hbb_common_key
-          git config --global url."$HBB_COMMON_SSH".insteadOf "$HBB_COMMON_HTTPS"
-          GIT_SSH_COMMAND="ssh -i ~/.ssh/hbb_common_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
-            git submodule update --init --recursive
-          rm -f ~/.ssh/hbb_common_key
 
       - name: Install prerequisites
         run: |
@@ -128,18 +113,6 @@ jobs:
           submodules: false
           persist-credentials: false
 
-      - name: Fetch private hbb_common
-        shell: bash
-        env:
-          DEPLOY_KEY: ${{ secrets.HBB_COMMON_DEPLOY_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/hbb_common_key
-          chmod 600 ~/.ssh/hbb_common_key
-          git config --global url."$HBB_COMMON_SSH".insteadOf "$HBB_COMMON_HTTPS"
-          GIT_SSH_COMMAND="ssh -i ~/.ssh/hbb_common_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
-            git submodule update --init --recursive
-          rm -f ~/.ssh/hbb_common_key
 
       - name: Restore bridge files
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
