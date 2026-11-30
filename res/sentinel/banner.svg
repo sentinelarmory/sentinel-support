@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#07111F"/>
+      <stop offset="1" stop-color="#0F2A4F"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#1E6FD9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <g transform="translate(88 64) scale(0.75)">
+    <rect width="256" height="256" rx="56" fill="url(#tile)"/>
+    <path fill="#FFFFFF" d="M128 36 L204 62 V122 C204 172 172 206 128 222 C84 206 52 172 52 122 V62 Z"/>
+    <path fill="#1E6FD9" d="M106 84 L106 170 L127 150 L142 184 L158 177 L143 144 L172 144 Z"/>
+  </g>
+  <text x="336" y="160" fill="#FFFFFF" font-family="Lato, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="700">Sentinel Support</text>
+  <text x="338" y="216" fill="#8FB4E8" font-family="Lato, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30">Secure remote help, only when the customer asks for it</text>
+</svg>
