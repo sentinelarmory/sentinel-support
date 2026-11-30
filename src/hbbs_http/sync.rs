@@ -282,6 +282,10 @@ async fn start_hbbs_sync_async() {
 }
 
 fn heartbeat_url() -> String {
+    // Sentinel Support has no API server: never send heartbeats or system info anywhere.
+    if true {
+        return "".to_owned();
+    }
     let url = crate::common::get_api_server(
         Config::get_option("api-server"),
         Config::get_option("custom-rendezvous-server"),

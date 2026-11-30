@@ -116,10 +116,11 @@ const CHARS: &[char] = &[
 // Sentinel Support: branding, server and locked security settings.
 pub const SENTINEL_APP_NAME: &str = "Sentinel Support";
 
-// TODO(sentinel): replace with the real Sentinel Support server and its public key
-// (id_ed25519.pub from hbbs). The `.invalid` placeholder makes the client connect nowhere.
-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs.sentinel-support.invalid"];
-pub const RS_PUB_KEY: &str = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+// The Sentinel Support server (hbbs/hbbr, see server/docker-compose.yml). It is reached only
+// over WebSocket on HTTPS 443 through a Cloudflare Tunnel: wss://rs.odwar420.no/ws/id and
+// /ws/relay. RS_PUB_KEY is the server's id_ed25519.pub; clients without it are rejected.
+pub const RENDEZVOUS_SERVERS: &[&str] = &["rs.odwar420.no"];
+pub const RS_PUB_KEY: &str = "uUmyXDywAatt5lhyz+wEK75UFw4ynCGesEt3m2Kth+Q=";
 
 /// Settings the user cannot change. Empty server/key values force the built-in
 /// constants above, so the client can only talk to the Sentinel Support server.
@@ -138,6 +139,8 @@ fn sentinel_overwrite_settings() -> HashMap<String, String> {
         ("allow-auto-disconnect", "Y"),
         ("auto-disconnect-timeout", "10"),
         ("enable-check-update", "N"),
+        // All traffic as WebSocket over HTTPS 443 (the tunnel carries nothing else).
+        ("allow-websocket", "Y"),
     ]
     .iter()
     .map(|(k, v)| (k.to_string(), v.to_string()))

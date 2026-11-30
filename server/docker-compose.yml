@@ -1,0 +1,30 @@
+# Sentinel Support rendezvous (hbbs) + relay (hbbr) server.
+# No ports are published to the network: everything binds to 127.0.0.1 and is reached
+# from the internet only through the outbound Cloudflare Tunnel (wss://rs.odwar420.no/ws/id
+# and /ws/relay). Start: `docker compose up -d`   Stop: `docker compose down`
+# ./data holds the server key pair (id_ed25519*). Never commit it; back it up privately.
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: sentinel-support-hbbs
+    command: hbbs -r rs.odwar420.no:21117 -k _
+    environment:
+      - RELAY=rs.odwar420.no:21117
+      - ALWAYS_USE_RELAY=Y
+    volumes:
+      - ./data:/root
+    ports:
+      - "127.0.0.1:21118:21118"   # WebSocket rendezvous (tunnel target)
+    depends_on:
+      - hbbr
+    restart: "no"
+
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: sentinel-support-hbbr
+    command: hbbr -k _
+    volumes:
+      - ./data:/root
+    ports:
+      - "127.0.0.1:21119:21119"   # WebSocket relay (tunnel target)
+    restart: "no"
