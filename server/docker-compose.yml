@@ -7,12 +7,15 @@ services:
   hbbs:
     # Our build (~/workspace/sentinel-support-server, Dockerfile.sentinel): upstream 1.1.16 plus
     # peer registration over TCP/WebSocket, which the upstream open-source hbbs does not support.
-    image: sentinel-support-hbbs:1.1.16-ws1
+    image: sentinel-support-hbbs:1.1.16-ws2
     container_name: sentinel-support-hbbs
     command: -r rs.odwar420.no:21117 -k _
     environment:
       - RELAY=rs.odwar420.no:21117
       - ALWAYS_USE_RELAY=Y
+      # Secret technician keys (comma list) from server/.env, never committed. Only PCs that send
+      # one may start a connection; customers only register and accept.
+      - SENTINEL_TECH_KEYS=${SENTINEL_TECH_KEYS:-}
     volumes:
       - ./data:/root
     ports:

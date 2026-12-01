@@ -1977,7 +1977,16 @@ pub async fn io_loop<T: InvokeUiSession>(handler: Session<T>, round: u32) {
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     let (sender, mut receiver) = mpsc::unbounded_channel::<Data>();
     *handler.sender.write().unwrap() = Some(sender.clone());
-    let token = LocalConfig::get_option("access_token");
+    // Sentinel Support: the technician key proves to our server that this PC may start
+    // connections (there are no accounts, so access_token is otherwise unused).
+    let token = {
+        let tech = LocalConfig::get_option(crate::common::SENTINEL_OPT_TECH_KEY);
+        if tech.trim().is_empty() {
+            LocalConfig::get_option("access_token")
+        } else {
+            tech.trim().to_owned()
+        }
+    };
     let key = crate::get_key(false).await;
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
     if handler.is_port_forward() {

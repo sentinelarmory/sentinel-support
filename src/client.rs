@@ -1014,7 +1014,9 @@ impl Client {
                                     bail!("Remote desktop is offline");
                                 }
                                 Ok(punch_hole_response::Failure::LICENSE_MISMATCH) => {
-                                    bail!("Key mismatch");
+                                    // Sentinel Support: the server also answers this when the
+                                    // technician key is missing or wrong.
+                                    bail!("sentinel-not-technician-tip");
                                 }
                                 Ok(punch_hole_response::Failure::LICENSE_OVERUSE) => {
                                     bail!("Key overuse");

@@ -1,6 +1,7 @@
 lazy_static::lazy_static! {
 pub static ref T: std::collections::HashMap<&'static str, &'static str> =
     [
+        ("sentinel-not-technician-tip", "Denne PC-en kan ikke starte tilkoblinger. Legg inn teknikernøkkelen din under Innstillinger > Generelt > Profil."),
         ("Status", "Status"),
         ("Your Desktop", "Ditt skrivebord"),
         ("desk_tip", "Du kan få adgang til ditt skrivebord med denne ID og passord."),

@@ -13,6 +13,8 @@ import 'package:image/image.dart' as img;
 
 const kSentinelOptDisplayName = 'sentinel-display-name';
 const kSentinelOptAvatar = 'sentinel-avatar';
+// Secret technician key: our server only lets PCs that send it start a connection.
+const kSentinelOptTechKey = 'sentinel-technician-key';
 
 /// Avatars travel inside the login request, which the customer side caps at 128 KiB before
 /// authorization, so the picture is cropped to a small square PNG.
@@ -27,6 +29,8 @@ class SentinelProfileEditor extends StatefulWidget {
 
 class _SentinelProfileEditorState extends State<SentinelProfileEditor> {
   final _nameController = TextEditingController();
+  final _techKeyController = TextEditingController();
+  bool _hasTechKey = false;
   String _avatar = '';
   String _status = '';
 
@@ -36,11 +40,14 @@ class _SentinelProfileEditorState extends State<SentinelProfileEditor> {
     _nameController.text =
         bind.mainGetLocalOption(key: kSentinelOptDisplayName).trim();
     _avatar = bind.mainGetLocalOption(key: kSentinelOptAvatar).trim();
+    _hasTechKey =
+        bind.mainGetLocalOption(key: kSentinelOptTechKey).trim().isNotEmpty;
   }
 
   @override
   void dispose() {
     _nameController.dispose();
+    _techKeyController.dispose();
     super.dispose();
   }
 
@@ -50,6 +57,18 @@ class _SentinelProfileEditorState extends State<SentinelProfileEditor> {
     setState(() => _status = name.isEmpty
         ? 'Name cleared: your Windows account name is used.'
         : 'Saved. Customers will see "$name".');
+  }
+
+  Future<void> _saveTechKey() async {
+    final k = _techKeyController.text.trim();
+    await bind.mainSetLocalOption(key: kSentinelOptTechKey, value: k);
+    _techKeyController.clear();
+    setState(() {
+      _hasTechKey = k.isNotEmpty;
+      _status = k.isEmpty
+          ? 'Technician key removed: this PC can no longer start connections.'
+          : 'Technician key saved: this PC may start connections.';
+    });
   }
 
   Future<void> _pickAvatar() async {
@@ -147,6 +166,36 @@ class _SentinelProfileEditorState extends State<SentinelProfileEditor> {
                   ],
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            _hasTechKey
+                ? 'Technician key: set. This PC may start connections.'
+                : 'Technician key: not set. Only technicians need one; customers do not.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: _hasTechKey ? MyTheme.sentinelMint : null),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _techKeyController,
+                  obscureText: true,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    hintText: _hasTechKey
+                        ? 'Paste a new key to replace it'
+                        : 'Paste your technician key',
+                  ),
+                  onSubmitted: (_) => _saveTechKey(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              ElevatedButton(
+                  onPressed: _saveTechKey, child: const Text('Save key')),
             ],
           ),
           if (_status.isNotEmpty)
