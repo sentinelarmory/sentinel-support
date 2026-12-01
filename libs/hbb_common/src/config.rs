@@ -114,7 +114,11 @@ const CHARS: &[char] = &[
 ];
 
 // Sentinel Support: branding, server and locked security settings.
-pub const SENTINEL_APP_NAME: &str = "Sentinel Support";
+// Internal name: config/install paths, service, window class. No spaces, because the Windows
+// installer interpolates it into privileged scripts (see validate_install_app_name).
+pub const SENTINEL_APP_NAME: &str = "SentinelSupport";
+// Name shown to people in translated UI text.
+pub const SENTINEL_DISPLAY_NAME: &str = "Sentinel Support";
 
 // The Sentinel Support server (hbbs/hbbr, see server/docker-compose.yml). It is reached only
 // over WebSocket on HTTPS 443 through a Cloudflare Tunnel: wss://rs.odwar420.no/ws/id and
