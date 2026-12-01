@@ -1343,6 +1343,9 @@ pub fn get_tcp_punch_enabled() -> bool {
 }
 
 pub fn get_udp_punch_enabled() -> bool {
+    if true {
+        return false; // Sentinel Support: no UDP/IPv6 punch or WebRTC (they use public STUN)
+    }
     config::option2bool(
         keys::OPTION_ENABLE_UDP_PUNCH,
         &get_local_option(keys::OPTION_ENABLE_UDP_PUNCH),
@@ -1350,6 +1353,9 @@ pub fn get_udp_punch_enabled() -> bool {
 }
 
 pub fn get_ipv6_punch_enabled() -> bool {
+    if true {
+        return false; // Sentinel Support: no UDP/IPv6 punch or WebRTC (they use public STUN)
+    }
     config::option2bool(
         keys::OPTION_ENABLE_IPV6_PUNCH,
         &get_local_option(keys::OPTION_ENABLE_IPV6_PUNCH),
@@ -1357,6 +1363,9 @@ pub fn get_ipv6_punch_enabled() -> bool {
 }
 
 pub fn get_webrtc_enabled() -> bool {
+    if true {
+        return false; // Sentinel Support: no UDP/IPv6 punch or WebRTC (they use public STUN)
+    }
     config::option2bool(
         keys::OPTION_ENABLE_WEBRTC,
         &get_local_option(keys::OPTION_ENABLE_WEBRTC),
@@ -2816,6 +2825,11 @@ async fn test_bind_ipv6() -> ResultType<SocketAddr> {
 }
 
 pub async fn test_ipv6() -> Option<tokio::task::JoinHandle<()>> {
+    // Sentinel Support: all traffic goes through our own server over WebSocket, so never ask
+    // public STUN servers (Google, Nextcloud, ...) for this machine's address.
+    if true {
+        return None;
+    }
     {
         // One look and one claim of the minute, under one lock: two connections arriving
         // together would otherwise both find it over and both probe.

@@ -27,8 +27,8 @@ windows = { version = "0.61", features = [
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Sentinel AI Systems AS. Based on RustDesk, © Purslane Tech Pte. Ltd., AGPL-3.0."
-CompanyName = "Sentinel AI Systems AS"
+LegalCopyright = "Copyright © 2026 Sentinel. Based on RustDesk, © Purslane Tech Pte. Ltd., AGPL-3.0."
+CompanyName = "Sentinel"
 InternalName = "SentinelSupport"
 ProductName = "Sentinel Support"
 OriginalFilename = "SentinelSupport.exe"

@@ -2,7 +2,7 @@
   <img src="res/sentinel/banner.svg" alt="Sentinel Support" width="100%">
 </p>
 
-**Sentinel Support** is the remote-help tool from **Sentinel AI Systems AS**. The customer starts
+**Sentinel Support** is the remote-help tool from **Sentinel**. The customer starts
 the app, and the technician connects to that PC and helps. That is all it does.
 
 ## How a session works

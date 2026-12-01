@@ -1,7 +1,7 @@
 # Sentinel Support
 
 Sentinel Support is a rebranded build of [RustDesk](https://github.com/rustdesk/rustdesk)
-(AGPL-3.0) by Sentinel AI Systems AS, made for remote help to customers who ask for it.
+(AGPL-3.0) by Sentinel, made for remote help to customers who ask for it.
 
 ## Branches
 - `sentinel-main`: our code (default branch).
@@ -12,7 +12,7 @@ Sentinel Support is a rebranded build of [RustDesk](https://github.com/rustdesk/
 
 ## What differs from RustDesk
 - App name "Sentinel Support", own logo (`res/sentinel/logo.svg`, regenerate with
-  `python3 res/sentinel/make_icons.py`), Windows metadata for Sentinel AI Systems AS.
+  `python3 res/sentinel/make_icons.py`), Windows metadata for Sentinel.
 - Server and key are built in (`hbb_common/src/config.rs`: `RENDEZVOUS_SERVERS`, `RS_PUB_KEY`).
   Currently a `.invalid` placeholder until the server exists.
 - Locked settings (`sentinel_overwrite_settings` in `hbb_common/src/config.rs`): one-time password
