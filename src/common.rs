@@ -922,7 +922,6 @@ pub fn run_me<T: AsRef<std::ffi::OsStr>>(args: Vec<T>) -> std::io::Result<std::p
     result
 }
 
-#[inline]
 /// Sentinel Support profile shown to the customer (local options, set in Settings > Profile).
 pub const SENTINEL_OPT_DISPLAY_NAME: &str = "sentinel-display-name";
 pub const SENTINEL_OPT_AVATAR: &str = "sentinel-avatar";
@@ -940,6 +939,7 @@ pub fn account_real_name() -> String {
     String::new()
 }
 
+#[inline]
 pub fn username() -> String {
     // fix bug of whoami
     #[cfg(not(any(target_os = "android", target_os = "ios")))]
