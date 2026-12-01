@@ -205,9 +205,12 @@ jobs:
         shell: bash
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
+          # The installer, uninstaller and taskkill use "<app name>.exe" (APP_NAME = SentinelSupport),
+          # so the main program must carry that name, as RustDesk's custom-client builds do.
+          mv ./rustdesk/rustdesk.exe ./rustdesk/SentinelSupport.exe
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/SentinelSupport.exe
           popd
           mkdir -p ./out
           mv ./target/release/rustdesk-portable-packer.exe ./out/SentinelSupport.exe
