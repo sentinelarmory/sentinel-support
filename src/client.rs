@@ -1878,6 +1878,10 @@ impl Client {
             id: peer.to_owned(),
             uuid,
             conn_type: conn_type.into(),
+            // Sentinel Support: our relay only pairs sessions where one side is a technician.
+            token: LocalConfig::get_option(crate::common::SENTINEL_OPT_TECH_KEY)
+                .trim()
+                .to_owned(),
             ..Default::default()
         });
         conn.send(&msg_out).await?;

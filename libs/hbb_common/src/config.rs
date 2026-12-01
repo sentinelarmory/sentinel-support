@@ -125,6 +125,10 @@ const CHARS: &[char] = &[
 pub const SENTINEL_APP_NAME: &str = "SentinelSupport";
 // Name shown to people in translated UI text.
 pub const SENTINEL_DISPLAY_NAME: &str = "Sentinel Support";
+// Version shown to people (About, Installed apps, releases). The internal crate VERSION stays the
+// RustDesk version it is based on, because peers use it to decide which features the other
+// side supports.
+pub const SENTINEL_VERSION: &str = "1.0.0";
 
 // The Sentinel Support server (hbbs/hbbr, see server/docker-compose.yml). It is reached only
 // over WebSocket on HTTPS 443 through a Cloudflare Tunnel: wss://rs.odwar420.no/ws/id and

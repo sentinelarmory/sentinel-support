@@ -11,6 +11,8 @@ import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
 
+/// Version shown to people; keep in sync with SENTINEL_VERSION in libs/hbb_common/src/config.rs.
+const kSentinelVersion = '1.0.0';
 const kSentinelOptDisplayName = 'sentinel-display-name';
 const kSentinelOptAvatar = 'sentinel-avatar';
 // Secret technician key: our server only lets PCs that send it start a connection.
