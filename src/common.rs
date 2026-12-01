@@ -923,6 +923,23 @@ pub fn run_me<T: AsRef<std::ffi::OsStr>>(args: Vec<T>) -> std::io::Result<std::p
 }
 
 #[inline]
+/// Sentinel Support profile shown to the customer (local options, set in Settings > Profile).
+pub const SENTINEL_OPT_DISPLAY_NAME: &str = "sentinel-display-name";
+pub const SENTINEL_OPT_AVATAR: &str = "sentinel-avatar";
+
+/// The account's full name (on Windows the Microsoft account's display name), or "" when the
+/// OS has none or only repeats the login name.
+pub fn account_real_name() -> String {
+    #[cfg(not(any(target_os = "android", target_os = "ios")))]
+    {
+        let real = whoami::realname().trim_end_matches('\0').trim().to_owned();
+        if !real.is_empty() && real != username() && real.to_lowercase() != "unknown" {
+            return real;
+        }
+    }
+    String::new()
+}
+
 pub fn username() -> String {
     // fix bug of whoami
     #[cfg(not(any(target_os = "android", target_os = "ios")))]

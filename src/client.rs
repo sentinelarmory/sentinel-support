@@ -3791,6 +3791,12 @@ impl LoginConfigHandler {
         };
         let mut avatar = get_builtin_option(keys::OPTION_AVATAR);
         if avatar.is_empty() {
+            // Sentinel Support: the technician's own profile picture (Settings > Profile).
+            avatar = LocalConfig::get_option(crate::common::SENTINEL_OPT_AVATAR)
+                .trim()
+                .to_owned();
+        }
+        if avatar.is_empty() {
             avatar = serde_json::from_str::<serde_json::Value>(&LocalConfig::get_option(
                 "user_info",
             ))
@@ -3805,6 +3811,12 @@ impl LoginConfigHandler {
         avatar = resolve_avatar_url(avatar);
         let mut display_name = get_builtin_option(keys::OPTION_DISPLAY_NAME);
         if display_name.is_empty() {
+            // Sentinel Support: the name the technician set in Settings > Profile.
+            display_name = LocalConfig::get_option(crate::common::SENTINEL_OPT_DISPLAY_NAME)
+                .trim()
+                .to_owned();
+        }
+        if display_name.is_empty() {
             display_name =
                 serde_json::from_str::<serde_json::Value>(&LocalConfig::get_option("user_info"))
                     .map(|x| {
@@ -3817,6 +3829,10 @@ impl LoginConfigHandler {
                             .unwrap_or_default()
                     })
                     .unwrap_or_default();
+        }
+        if display_name.is_empty() {
+            // Full name of the Windows/Microsoft account, e.g. "Ola Nordmann" instead of "olano".
+            display_name = crate::common::account_real_name();
         }
         if display_name.is_empty() {
             display_name = crate::username();
