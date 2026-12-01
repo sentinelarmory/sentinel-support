@@ -2494,7 +2494,10 @@ pub fn create_symmetric_key_msg(their_pk_b: [u8; 32]) -> (Bytes, Bytes, secretbo
 
 #[inline]
 pub fn using_public_server() -> bool {
-    crate::get_custom_rendezvous_server(get_option("custom-rendezvous-server")).is_empty()
+    // Sentinel Support always uses its own built-in server (config::RENDEZVOUS_SERVERS), never
+    // RustDesk's public one, so no public-server limits on quality/FPS and no "set up your own
+    // server" tip. Upstream treats an empty custom server as "public".
+    false
 }
 
 pub struct ThrottledInterval {
