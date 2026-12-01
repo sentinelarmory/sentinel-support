@@ -136,6 +136,29 @@ pub const SENTINEL_VERSION: &str = "1.0.0";
 pub const RENDEZVOUS_SERVERS: &[&str] = &["rs.odwar420.no"];
 pub const RS_PUB_KEY: &str = "uUmyXDywAatt5lhyz+wEK75UFw4ynCGesEt3m2Kth+Q=";
 
+/// Sentinel Support unattended access. By default every session needs the customer's click
+/// (approve-mode "click", one-time code only, see sentinel_overwrite_settings). When the customer
+/// has switched on "sentinel-unattended" on their own PC AND a phone code (2FA) is set up, a
+/// permanent password may also be used: approve-mode "" (password or click) and
+/// verification-method "use-permanent-password". 2FA is then always asked after the password.
+/// Without 2FA the switch has no effect, so a password alone can never open the PC.
+pub const SENTINEL_OPT_UNATTENDED: &str = "sentinel-unattended";
+
+fn sentinel_unattended_override(k: &str) -> Option<String> {
+    if k != "approve-mode" && k != "verification-method" {
+        return None;
+    }
+    let on = {
+        let config = CONFIG2.read().unwrap();
+        config.options.get(SENTINEL_OPT_UNATTENDED).map(|v| v == "Y").unwrap_or(false)
+            && config.options.get("2fa").map(|v| !v.trim().is_empty()).unwrap_or(false)
+    };
+    if !on {
+        return None;
+    }
+    Some(if k == "approve-mode" { "" } else { "use-permanent-password" }.to_owned())
+}
+
 /// Settings the user cannot change. Empty server/key values force the built-in
 /// constants above, so the client can only talk to the Sentinel Support server.
 fn sentinel_overwrite_settings() -> HashMap<String, String> {
@@ -1424,6 +1447,9 @@ impl Config {
     }
 
     pub fn get_option(k: &str) -> String {
+        if let Some(v) = sentinel_unattended_override(k) {
+            return v;
+        }
         get_or(
             &OVERWRITE_SETTINGS,
             &CONFIG2.read().unwrap().options,

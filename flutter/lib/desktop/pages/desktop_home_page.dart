@@ -907,7 +907,7 @@ void setPasswordDialog({VoidCallback? notEmptyCallback}) async {
     UppercaseValidationRule(),
     LowercaseValidationRule(),
     // SpecialCharacterValidationRule(),
-    MinCharactersValidationRule(8),
+    MinCharactersValidationRule(12), // Sentinel Support: unattended access needs a strong one
   ];
   final maxLength = bind.mainMaxEncryptLen();
   final statusTip = localPasswordSet

@@ -1912,6 +1912,16 @@ impl Connection {
         self.lr.trusted_device_v2_token.clear();
         self.authorized = true;
         self.unauthorized_id = None;
+        if Config::get_option(crate::common::SENTINEL_OPT_HAD_SESSION).is_empty() {
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(1);
+            Config::set_option(
+                crate::common::SENTINEL_OPT_HAD_SESSION.to_owned(),
+                now.to_string(),
+            );
+        }
         // One-time means gone once it has let a peer in, not once that peer
         // leaves. This session's later logins come in on the password the
         // session remembers, so they are not affected.

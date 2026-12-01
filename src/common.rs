@@ -927,6 +927,9 @@ pub const SENTINEL_OPT_DISPLAY_NAME: &str = "sentinel-display-name";
 pub const SENTINEL_OPT_AVATAR: &str = "sentinel-avatar";
 /// Secret technician key; our server only lets PCs with it start a connection.
 pub const SENTINEL_OPT_TECH_KEY: &str = "sentinel-technician-key";
+/// Set (unix seconds) after the first session this PC accepted; unattended access can only be
+/// switched on after that, so it is never set up before a technician has been there once.
+pub const SENTINEL_OPT_HAD_SESSION: &str = "sentinel-had-session";
 
 /// The account's full name (on Windows the Microsoft account's display name), or "" when the
 /// OS has none or only repeats the login name.

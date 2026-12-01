@@ -7,6 +7,9 @@ import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/common/widgets/dialog.dart' show change2fa;
+import 'package:flutter_hbb/desktop/pages/desktop_home_page.dart'
+    show setPasswordDialog;
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:get/get.dart';
 import 'package:image/image.dart' as img;
@@ -205,6 +208,126 @@ class _SentinelProfileEditorState extends State<SentinelProfileEditor> {
                 .marginOnly(top: 8),
         ],
       ),
+    );
+  }
+}
+
+
+// ---------------------------------------------------------------------------------------------
+// Unattended access (customer side). Off by default: every session needs the customer's click.
+// It can only be switched on at the customer's own PC, when Sentinel Support is installed and
+// after at least one session the customer accepted. It needs a strong permanent password AND a
+// phone code (2FA); the server-side switch (libs/hbb_common/src/config.rs,
+// sentinel_unattended_override) ignores it without 2FA.
+const kSentinelOptUnattended = 'sentinel-unattended';
+const kSentinelOptHadSession = 'sentinel-had-session';
+
+class SentinelUnattendedEditor extends StatefulWidget {
+  const SentinelUnattendedEditor({Key? key}) : super(key: key);
+
+  @override
+  State<SentinelUnattendedEditor> createState() =>
+      _SentinelUnattendedEditorState();
+}
+
+class _SentinelUnattendedEditorState extends State<SentinelUnattendedEditor> {
+  bool _installed = false;
+  bool _hadSession = false;
+  bool _passwordSet = false;
+  bool _has2fa = false;
+  bool _on = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _refresh();
+  }
+
+  Future<void> _refresh() async {
+    final installed = bind.mainIsInstalled();
+    final had =
+        (await bind.mainGetOption(key: kSentinelOptHadSession)).isNotEmpty;
+    final pw =
+        (await bind.mainGetCommon(key: 'permanent-password-set')) == 'true';
+    final tfa = bind.mainHasValid2FaSync();
+    final on = (await bind.mainGetOption(key: kSentinelOptUnattended)) == 'Y';
+    if (!mounted) return;
+    setState(() {
+      _installed = installed;
+      _hadSession = had;
+      _passwordSet = pw;
+      _has2fa = tfa;
+      _on = on;
+    });
+  }
+
+  Future<void> _setOn(bool on) async {
+    await bind.mainSetOption(
+        key: kSentinelOptUnattended, value: on ? 'Y' : 'N');
+    await _refresh();
+  }
+
+  Widget _step(bool done, String text, String button, VoidCallback onTap) {
+    return Row(
+      children: [
+        Icon(done ? Icons.check_circle : Icons.radio_button_unchecked,
+            size: 18, color: done ? MyTheme.sentinelMint : null),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text)),
+        OutlinedButton(onPressed: onTap, child: Text(button)),
+      ],
+    ).marginOnly(bottom: 8);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final small = Theme.of(context).textTheme.bodySmall;
+    final children = <Widget>[
+      Text(
+        'Lets your technician connect without anyone at this PC clicking Accept. '
+        'Needs a strong password and a code from the technician\'s phone. '
+        'Leave it off unless you have agreed on it with your technician.',
+        style: small,
+      ).marginOnly(bottom: 12),
+    ];
+    if (!_installed) {
+      children.add(Text('Install Sentinel Support on this PC first.',
+          style: small));
+    } else if (!_hadSession) {
+      children.add(Text(
+          'Available after the first session that was accepted on this PC.',
+          style: small));
+    } else {
+      children.addAll([
+        _step(_passwordSet, 'Strong password (12+ characters)',
+            _passwordSet ? 'Change' : 'Set',
+            () => setPasswordDialog(notEmptyCallback: _refresh)),
+        _step(_has2fa, 'Code from the technician\'s phone (2FA)',
+            _has2fa ? 'Remove' : 'Set up', () => change2fa(callback: _refresh)),
+        Row(
+          children: [
+            Switch(
+              value: _on && _has2fa,
+              onChanged: (_passwordSet && _has2fa) || _on ? _setOn : null,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                _on && _has2fa
+                    ? 'Unattended access is ON. Every connection still shows on this screen.'
+                    : 'Unattended access is off. Every session needs a click on Accept.',
+                style: TextStyle(
+                    color: _on && _has2fa ? MyTheme.sentinelMint : null),
+              ),
+            ),
+          ],
+        ),
+      ]);
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start, children: children),
     );
   }
 }

@@ -418,6 +418,9 @@ class _GeneralState extends State<_General> {
       children: [
         if (!isWeb) service(),
         _Card(title: 'Profile', children: [const SentinelProfileEditor()]),
+        _Card(
+            title: 'Unattended access',
+            children: [const SentinelUnattendedEditor()]),
         theme(),
         _Card(title: 'Language', children: [language()]),
         if (!isWeb) hwcodec(),
