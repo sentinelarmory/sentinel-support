@@ -3,6 +3,16 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/sentinelarmory/sentinel-support/releases/latest/download/SentinelSupport.exe">
+    <img src="media/download.png" alt="Download now: SentinelSupport.exe for Windows 10 and 11" width="70%">
+  </a>
+</p>
+
+<p align="center"><b>Asked for help?</b> Download, double-click, read the <b>ID</b> to your technician, then click <b>Accept</b>.<br>
+<sub>Windows may say it protected your PC: click <b>More info</b>, then <b>Run anyway</b> (the app is not code-signed yet).
+&nbsp;·&nbsp; <a href="https://github.com/sentinelarmory/sentinel-support/releases/latest">All downloads and checksums</a></sub></p>
+
+<p align="center">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B1A2E?style=for-the-badge&logo=windows&logoColor=white">
   <img alt="Rust + Flutter" src="https://img.shields.io/badge/Rust%20%2B%20Flutter-client-0B1A2E?style=for-the-badge&logo=rust&logoColor=white">
   <img alt="Customer must accept" src="https://img.shields.io/badge/every%20session-customer%20clicks%20accept-7fffb0?style=for-the-badge">

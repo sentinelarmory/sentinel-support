@@ -171,6 +171,27 @@ def promise():
     img.save(OUT / "promise.png")
 
 
+def download_button():
+    """Big cyan "Download now" button for the top of the README (links to the latest release)."""
+    W, H = 1600, 260
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).rounded_rectangle([40, 40, W - 40, H - 40], radius=90, fill=CYAN + (150,))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(22)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([40, 40, W - 40, H - 40], radius=90, fill=CYAN + (255,),
+                        outline=MINT + (255,), width=4)
+    # download arrow
+    cx, cy = 210, H // 2
+    d.rectangle([cx - 14, cy - 58, cx + 14, cy + 6], fill=NAVY)
+    d.polygon([(cx - 50, cy), (cx + 50, cy), (cx, cy + 50)], fill=NAVY)
+    d.rectangle([cx - 56, cy + 62, cx + 56, cy + 74], fill=NAVY)
+    d.text((300, 52), "DOWNLOAD NOW", font=font("Lato-Black.ttf", 88), fill=NAVY)
+    d.text((306, 158), "SentinelSupport.exe  ·  Windows 10 / 11  ·  no install needed",
+           font=font("Lato-Bold.ttf", 34), fill=(8, 40, 60))
+    img.save(OUT / "download.png")
+
+
 if __name__ == "__main__":
     FONTS = Path(sys.argv[1])
     OUT.mkdir(exist_ok=True)
@@ -178,3 +199,4 @@ if __name__ == "__main__":
     social()
     flow()
     promise()
+    download_button()
