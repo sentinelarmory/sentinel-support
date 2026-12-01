@@ -4,8 +4,8 @@ Sentinel Support is a rebranded build of [RustDesk](https://github.com/rustdesk/
 (AGPL-3.0) by Sentinel, made for remote help to customers who ask for it.
 
 ## Branches
-- `sentinel-main`: our code (default branch).
-- `master`: untouched mirror of upstream RustDesk, used for security merges (`git fetch upstream`).
+- `main`: our code on top of the full RustDesk history (default branch).
+- `upstream`: untouched copy of RustDesk `master`, used for security merges (`git fetch upstream`).
 - `libs/hbb_common` is a git **subtree** (not a submodule). It holds the app name, the server address
   and key, and the locked settings. Pull upstream fixes with
   `git subtree pull --prefix=libs/hbb_common https://github.com/rustdesk/hbb_common main --squash`.
